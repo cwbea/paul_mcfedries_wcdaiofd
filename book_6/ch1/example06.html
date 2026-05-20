@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Loading an HTML file</title>
+    </head>
+
+    <body>
+        <div id="target">
+        </div>
+
+        <script>
+            async function loadHTMLFile() {
+                try {
+                    const response = await fetch('hellofetchworld.html');
+
+                    if (response.ok) {
+                        const data = await response.text();
+                        const target = document.getElementById('target');
+                        target.innerHTML = data;
+                    }
+                    else {
+                        console.error('Server returned an error:', response.status, response.statusText);
+                    }
+                }
+                catch (error) {
+                    console.error('Fetch operation failed:', error);
+                }
+            }
+
+            loadHTMLFile();
+        </script>
+    </body>
+
+</html>

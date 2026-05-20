@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Loading an HTML file</title>
+    </head>
+
+    <body>
+        <div id="target">
+        </div>
+        <script>
+            function asynchronousUpperCase(str) {
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        if (typeof str === 'string') {
+                            resolve(str.toUpperCase());
+                        }
+                        else {
+                            reject('Input is not a string');
+                        }
+                    }, 2000);
+                });
+            }
+
+            asynchronousUpperCase('hello')
+                .then(result => {
+                    console.log("First result: ", result);
+                    return asynchronousUpperCase('world');
+                })
+
+                .then(secondResult => {
+                    console.log("Second result: ", secondResult);
+                    return asynchronousUpperCase(1);
+                })
+
+                .then(thirdResult => {
+                    console.log("Third result: ", thirdResult);
+                })
+
+                .catch(error => {
+                    console.log("An error occurred: ", error);
+                });
+        </script>
+    </body>
+
+</html>

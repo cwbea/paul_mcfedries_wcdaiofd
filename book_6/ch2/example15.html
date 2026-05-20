@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Monitoring the focus event</title>
+        <style>
+            * {
+                margin: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                max-width: 25rem;
+                margin: 1rem;
+            }
+
+            label {
+                display: block;
+                margin-top: 1rem;
+            }
+            /*kills the browser's automatic focus ring,
+            so we can demonstrate our example properly*/
+            input {
+                outline: none; 
+            }
+        </style>
+    </head>
+
+    <body>
+        <form>
+            <label for="user">Username:</label>
+            <input id="user" type="text" name="username">
+            <label for="pwd">Password:</label>
+            <input id="pwd" type="password" name="password">
+        </form>
+        <script>
+            document.querySelector('#user').addEventListener('focus', () => {
+                document.querySelector('#user').style.border = '2px solid red';
+                console.log('The username field has the focus!');
+            });
+        </script>
+    </body>
+
+</html>

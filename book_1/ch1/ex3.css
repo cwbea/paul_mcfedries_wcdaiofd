@@ -1,0 +1,7 @@
+/* Styling for the <p> element */
+p {
+    width: 750px;
+    font-size: 20px;
+    font-family: sans-serif;
+}
+

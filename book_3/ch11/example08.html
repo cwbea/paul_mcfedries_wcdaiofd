@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Checking for palindromes using the spread operator
+        </title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <script>
+            // isPalindrome() checks whether the input string is a palindrome
+            function isPalindrome(testStr) {
+                const chars = [...testStr];
+                const reversedChars = [...chars].reverse();
+                return chars.join('') === reversedChars.join('');
+            }
+
+            const str = "step on no pets";
+            const result = isPalindrome(str);
+            console.log(`"${str}" ${result ? "is" : "is not"} a palindrome.`);
+        </script>
+    </body>
+
+</html>

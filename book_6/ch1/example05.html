@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Running a Script on the Server</title>
+        <script>
+            async function runServerScript() {
+                try {
+                    const response = await fetch('http://localhost:8000/example05.php');
+                    if (response.ok) {
+                        const data = await response.text();
+                        console.log(data);
+                    }
+                    else {
+                        console.error('Server returned an error:', response.status, response.statusText);
+                    }
+                }
+                catch (error) {
+                    console.error('Fetch operation failed:', error);
+                }
+            }
+
+            runServerScript();
+        </script>
+    </head>
+
+    <body>
+
+    </body>
+
+</html>

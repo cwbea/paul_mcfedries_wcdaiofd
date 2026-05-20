@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
+        <title>Inline-to-Block Example</title>
+        <style>
+            .inline-element {
+                background-color: lightblue;
+                width: 200px;
+                /* This won't work without changing display */
+                height: 100px;
+                /* This won't work either */
+            }
+
+            .inline-block-element {
+                background-color: lightgreen;
+                width: 200px;
+                height: 100px;
+                display: inline-block;
+                /* Inline-Block transformation */
+            }
+
+            .block-element {
+                background-color: lightcoral;
+                width: 200px;
+                height: 100px;
+                display: block;
+                /* Block transformation */
+            }
+        </style>
+    </head>
+
+    <body>
+        <span class="inline-element">Inline Element</span>
+        <span class="inline-block-element">Inline Block Element</span>
+        <span class="block-element">Block Element</span>
+    </body>
+
+</html>

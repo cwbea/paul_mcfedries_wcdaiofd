@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Passing an array’s items as function arguments using
+            the spread operator</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <script>
+            function volumeOfPrism(length, width, height) {
+                return length * width * height;
+            }
+
+            const myPrism = [5, 8, 10];
+
+            const myPrismVolume = volumeOfPrism(...myPrism);
+
+            console.log(myPrismVolume);
+        </script>
+    </body>
+
+</html>

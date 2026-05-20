@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Class Toggle Example</title>
+        <style>
+            .highlight {
+                background-color: yellow;
+            }
+        </style>
+    </head>
+    <body>
+        <p id="text">Click the button to toggle the highlight effect.</p>
+        <button id="toggleButton">Toggle Highlight</button>
+
+        <script>
+            const textElement = document.getElementById("text");
+            document.getElementById("toggleButton").classList.toggle(".highlight");
+            
+        </script>
+    </body>
+</html>

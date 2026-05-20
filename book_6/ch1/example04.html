@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Handling asynchronous rejection responses</title>
+    </head>
+
+    <body>
+        <div id="target">
+        </div>
+
+        <script>
+            function asynchronousUpperCase(str) {
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        if (typeof str === 'string') {
+                            resolve(str.toUpperCase());
+                        }
+                        else {
+                            reject('Input is not a string');
+                        }
+                    }, 2000);
+                });
+            }
+
+            async function handleAsynchronous() {
+                try {
+                    const firstResult = await asynchronousUpperCase('hello');
+                    console.log(`First result: ${firstResult}`);
+
+                    const secondResult = await asynchronousUpperCase('world');
+                    console.log(`Second result: ${secondResult}`);
+
+                    const thirdResult = await asynchronousUpperCase(42);
+                    console.log(`Third result: ${thirdResult}`);
+                }
+                catch (error) {
+                    console.log(`An error occurred: ${error}`);
+                }
+            }
+
+            handleAsynchronous();
+        </script>
+    </body>
+
+</html>

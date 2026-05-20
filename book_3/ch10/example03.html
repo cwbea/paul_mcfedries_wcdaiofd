@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Converting a JSON string to a JavaScript object</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="output">
+        </div>
+
+        <script>
+            // Declare a JSON string
+            const userDataJSON = `{
+                "bgColor": "darkolivegreen",
+                "textColor": "antiquewhite",
+                "textSize": "1.25em",
+                "typefaces": [
+                    "Georgia",
+                    "Verdana",
+                    "serif"
+                ],
+                "subscriber": true,
+                "subscriptionType": 3
+            }`;
+
+            //parse it
+            const userData = JSON.parse(userDataJSON);
+
+            //format the output
+            const outputText = `
+            <p><strong>Background Color:</strong> ${userData.bgColor}</p>
+            <p><strong>Text Color:</strong> ${userData.textColor}</p>
+            <p><strong>Text Size:</strong> ${userData.textSize}</p>
+            <p><strong>Typefaces:</strong> ${userData.typefaces.join(', ')}</p>
+            <p><strong>Subscriber:</strong> ${userData.subscriber}</p>
+            <p><strong>Subscription Type:</strong> ${userData.subscriptionType}</p> 
+            `;
+
+            document.body.querySelector("#output").innerHTML = outputText;
+
+            console.log(userData);
+        </script>
+    </body>
+
+</html>

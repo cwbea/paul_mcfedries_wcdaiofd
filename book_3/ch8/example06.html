@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Testing whether some elements pass a test: some()
+        </title>
+    </head>
+
+    <body>
+
+        <script>
+            const divisors = [27, 53, 6, 0, 17, 88, 32];
+
+            const zeroDivisors = divisors.some(currentValue => {
+                return currentValue === 0;
+            });
+
+            console.log(zeroDivisors);
+        </script>
+    </body>
+
+</html>

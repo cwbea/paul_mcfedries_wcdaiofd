@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Using the rest parameter</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <script>
+            function createElement(tagName, ...classNames) {
+                const element = document.createElement(tagName);
+
+                for (const className of classNames) {
+                    element.classList.add(className);
+                }
+
+                return element;
+            }
+
+            const div = createElement('div', 'container', 'grid', 'dark-mode');
+
+            console.log(div.outerHTML);
+        </script>
+    </body>
+
+</html>

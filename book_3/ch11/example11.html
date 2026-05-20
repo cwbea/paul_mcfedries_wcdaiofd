@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Exporting and Importing Code</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+        <script type="module">
+            import { yourVariable as myVariable, PI, areaOfCircle } from "./example10.js";
+
+            console.log(`The area of a circle with radius ${myVariable} is ${areaOfCircle(myVariable)}`);
+
+            import dayOfTheWeek from "./example10.js";
+
+            console.log(`The current day of the week is ${dayOfTheWeek}`);
+        </script>
+
+    <body>
+    </body>
+
+</html>

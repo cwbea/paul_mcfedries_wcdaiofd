@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Copying an object with the spread operator</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <script>
+            // Define the original object
+            let currentProduct = {
+                code: 193721,
+                name: "Noise-Canceling Speakers",
+                price: 74.99
+            };
+
+            const saleProduct = { ...currentProduct };
+
+            saleProduct.price = 59.99;
+
+            console.log(saleProduct);
+
+            //confirm that the original is unchanged
+            console.log(currentProduct);
+        </script>
+    </body>
+
+</html>

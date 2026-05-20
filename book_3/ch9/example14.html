@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Determining a person’s age</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+
+            div {
+                margin-top: .5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div>
+            <label for="date-picker1">Select the first date:</label>
+            <input type="date" id="date-picker1" value="2000-01-01">
+        </div>
+        <div>
+            <label for="date-picker2">Select the first date:</label>
+            <input type="date" id="date-picker2" value="2001-01-01">
+        </div>
+        <div id="output">
+        </div>
+
+        <script>
+            const datePicker1 = document.querySelector('#date-picker1');
+            datePicker1.addEventListener('change', handler);
+            const datePicker2 = document.querySelector('#date-picker2');
+            datePicker2.addEventListener('change', handler);
+
+            function handler() {
+                const date1 = new Date(datePicker1.value);
+                const date2 = new Date(datePicker2.value);
+
+                const daysDiff = daysBetween(date1, date2);
+
+                document.getElementById("output").innerHTML =
+                    `Difference: ${daysDiff} ${daysDiff === 1 ? ' day ' : ' days'} between the two dates.`;
+            }
+
+            function daysBetween(date1, date2) {
+                const date1MS = date1.getTime();
+                const date2MS = date2.getTime();
+
+                const differenceMS = Math.abs(date1MS - date2MS);
+
+                const ONEDAY = 1000 * 60 * 60 * 24;
+
+                return Math.round(differenceMS / ONEDAY);
+            }
+
+            handler();
+        </script>
+    </body>
+
+</html>

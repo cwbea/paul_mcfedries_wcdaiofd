@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Using await to wait for an ansynchronous operation to
+            complete</title>
+    </head>
+
+    <body>
+        <div id="target">
+        </div>
+
+        <script>
+            function asynchronousUpperCase(str) {
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        if (typeof str === 'string') {
+                            resolve(str.toUpperCase());
+                        }
+                        else {
+                            reject('Input is not a string');
+                        }
+                    }, 2000);
+                });
+            }
+
+            async function handleAsynchronous() {
+                const result = await asynchronousUpperCase('hello world');
+
+                console.log(`Result: ${result}`);
+            }
+
+            handleAsynchronous();
+
+        </script>
+    </body>
+
+</html>

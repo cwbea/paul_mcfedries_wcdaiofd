@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Populating an Array with Data</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+
+            div {
+                margin-top: .5em;
+            }
+
+            img {
+                width: 400px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="output">
+        </div>
+
+        <script>
+            const dogPhotos = [];
+
+            for (let counter = 0; counter < 5; counter++) {
+                dogPhotos[counter] = "dog-" + (counter + 1);
+            }
+
+            document.getElementById('output').innerHTML =
+                '<img src="images/' + dogPhotos[0] + '.jpg" alt="">';
+        </script>
+    </body>
+
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Copying an array with the spread operator</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <script>
+            const thisArray = ["alpha", "beta", "gamma"];
+            const thatArray = [...thisArray];
+            console.log(thatArray);
+            thisArray[0] = "aleph";
+            console.log(thatArray);
+        </script>
+    </body>
+
+</html>

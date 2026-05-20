@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+        </style>
+
+    <body>
+        <script>
+            let counter = 0;
+            addOne();
+
+            function addOne() {
+                counter += 1;
+                if (confirm("counter is now " + counter + ". Add another one?")) {
+                    addOne();
+                }
+            }
+            dcoument.write("COunter ended up at " + counter);
+        </script>
+    </body>
+
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Sending and retrieving data</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                width: 40rem;
+                margin: 1rem;
+            }
+
+            div {
+                color: green;
+                font-size: 1.25rem;
+            }
+
+            .warning {
+                color: red;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Inventory Report</h1>
+        <div>
+        </div>
+
+        <script>
+            async function getInventoryTotal() {
+                const postData = {
+                    category: 1
+                }
+
+                const response = await fetch('http://localhost:8000/example08.php', {
+                    method: 'POST',
+                    body: JSON.stringify(postData)
+                });
+
+                const inventoryTotal = await response.text();
+
+                const outputDiv = document.querySelector('div');
+
+                let msg = `The total inventory is \$${inventoryTotal}`;
+
+                if (inventoryTotal >= 10000) {
+                    msg = `WARNING! Total inventory is \$${inventoryTotal}`;
+                    outputDiv.classList.add('warning');
+                }
+
+                outputDiv.innerHTML = msg;
+            }
+
+            getInventoryTotal();
+        </script>
+    </body>
+
+</html>

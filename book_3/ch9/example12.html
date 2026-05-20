@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Setting the date</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+
+            fieldset {
+                max-width: fit-content;
+            }
+
+            div {
+                margin-top: .5em;
+            }
+
+            input {
+                border: 1px solid hsl(0deg 0% 50%);
+                font-family: inherit;
+                font-size: 1.25rem;
+            }
+        </style>
+    </head>
+
+    <body>
+        <fieldset>
+            <legend>Enter the year, month, and day:</legend>
+            <div>
+                <label for="user-year">Enter a year:</label>
+                <input type="text" id="user-year" size="4"
+                    value="2024">
+            </div>
+            <div>
+                <label for="user-month">Enter a month (1-12):</label>
+                <input type="text" id="user-month" size="2" value="1">
+            </div>
+            <div>
+                <label for="user-day">Enter a day (1-31):</label>
+                <input type="text" id="user-day" size="2" value="1">
+            </div>
+        </fieldset>
+        <div id="output">
+        </div>
+
+        <script>
+            const inputs = document.querySelectorAll('input');
+
+            inputs.forEach(input => {
+                input.addEventListener('change', makeDate);
+            });
+
+            function makeDate() {
+                const userYear = document.querySelector('#user-year').value;
+                const userMonth = document.querySelector('#user-month').value - 1;
+                const userDay = document.querySelector('#user-day').value;
+
+                const userDate = new Date();
+
+                userDate.setFullYear(userYear);
+                userDate.setMonth(userMonth);
+                userDate.setDate(userDay);
+
+                const dateString = userDate.toLocaleDateString('default', { month: 'long', day: 'numeric', year: 'numeric' });
+
+                const dayName = userDate.toLocaleDateString('default', { weekday: 'long' });
+
+                document.getElementById("output").innerHTML =
+                    `The date entered is: ${dateString}<br>
+            The day of the week is: ${dayName}`;
+            }
+
+            makeDate();
+        </script>
+    </body>
+
+</html>

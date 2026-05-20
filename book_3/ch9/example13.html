@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Determining a person’s age</title>
+        <style>
+            body {
+                margin: 1em;
+                font-size: 1.5em;
+            }
+
+            div {
+                margin-top: .5em;
+            }
+        </style>
+    </head>
+
+    <body>
+        <label for="date-picker">Select your birth date:</label>
+        <input type="date" id="date-picker" value="2000-01-01">
+
+        <div id="output">
+        </div>
+
+        <script>
+            const datePicker = document.querySelector('#date-picker');
+            datePicker.addEventListener('change', calculateAge);
+
+            function calculateAge() {
+                const birthdate = new Date(datePicker.value);
+                const birthYear = birthDate.getFullYear();
+
+                const birthdayDate = new Date();
+                birthdayDate.setMonth(birthDate.getMonth());
+                birthdayDate.setDate(birthDate.getDate());
+
+                const currentDate = new Date();
+                const currentYear = currentDate.getFullYear();
+
+                let userAge = currentYear - birthYear;
+
+                if (currentDate < birthdayDate) {
+                    userAge -= 1;
+                }
+
+                document.getElementById('output').innerHTML =
+                    `You are ${userAge} years old.`;
+            }
+        </script>
+    </body>
+
+</html>
